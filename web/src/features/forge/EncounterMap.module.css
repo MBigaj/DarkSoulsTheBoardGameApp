@@ -131,6 +131,38 @@
   stroke-dasharray: 4 3;
 }
 
+/* Spawn markers open their first enemy; the selected enemy's marker pulses (static glow under
+   reduced motion). */
+.marker[data-pick] {
+  cursor: pointer;
+}
+
+.halo {
+  fill: none;
+  stroke: var(--node-hot-ring);
+  stroke-width: 8;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Filter lengths on an SVG element are in its user units (viewBox 600, about 0.4px each at full
+   size), so these read as roughly 12–24px glows. */
+.marker[data-hot] {
+  filter: drop-shadow(0 0 30px var(--node-hot-glow));
+  animation: node-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+  50% {
+    filter: drop-shadow(0 0 60px var(--node-hot-glow)) drop-shadow(0 0 20px var(--node-hot-glow));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker[data-hot] {
+    animation: none;
+  }
+}
+
 /* Doorway bar between two joined tiles. */
 .connector {
   justify-self: center;

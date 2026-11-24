@@ -36,7 +36,14 @@ function useScrolls(ref: RefObject<HTMLElement | null>): boolean {
   return scrolls;
 }
 
-function NodeMarker({ marker }: { marker: Marker }) {
+type Picking = {
+  /** Map number of the selected enemy: its spawn marker pulses. */
+  selected: number | null;
+  /** Clicking a spawn marker picks its first enemy. */
+  onPick: (n: number) => void;
+};
+
+function NodeMarker({ marker, selected, onPick }: { marker: Marker } & Picking) {
   const x = marker.x * SIDE;
   const y = marker.y * SIDE;
   const shape = (className: string | undefined) =>
@@ -52,8 +59,25 @@ function NodeMarker({ marker }: { marker: Marker }) {
     ) : (
       <circle cx={x} cy={y} r={RADIUS} className={className} />
     );
+  const first = marker.enemies[0];
+  const hot = selected !== null && marker.enemies.includes(selected);
   return (
-    <g className={styles.marker} data-kind={marker.kind}>
+    // A pointer shortcut only: the enemy cards below the map are the keyboard path to the same
+    // close-up, so the marker isn't a tab stop (the map is one picture to assistive tech).
+    <g
+      className={styles.marker}
+      data-kind={marker.kind}
+      data-hot={hot || undefined}
+      data-pick={first !== undefined || undefined}
+      onClick={
+        first === undefined
+          ? undefined
+          : () => {
+              onPick(first);
+            }
+      }
+    >
+      {hot && <circle cx={x} cy={y} r={RADIUS} className={styles.halo} />}
       {shape(styles.shadow)}
       {shape(styles.shape)}
       {marker.label && (
@@ -72,7 +96,11 @@ function NodeMarker({ marker }: { marker: Marker }) {
  * minimum; when the panel is narrower, the map scrolls sideways in its own box (focusable while it
  * scrolls) and the page never does.
  */
-export function EncounterMap({ encounter }: { encounter: ForgedEncounter }) {
+export function EncounterMap({
+  encounter,
+  selected,
+  onPick,
+}: { encounter: ForgedEncounter } & Picking) {
   const scroller = useRef<HTMLDivElement>(null);
   const scrolls = useScrolls(scroller);
   const grid = mapGrid(encounter.tiles);
@@ -142,7 +170,12 @@ export function EncounterMap({ encounter }: { encounter: ForgedEncounter }) {
                 )}
                 <svg viewBox={`0 0 ${String(SIDE)} ${String(SIDE)}`} className={styles.nodes}>
                   {(marks.get(tile.tile) ?? []).map((marker) => (
-                    <NodeMarker key={`${String(marker.x)},${String(marker.y)}`} marker={marker} />
+                    <NodeMarker
+                      key={`${String(marker.x)},${String(marker.y)}`}
+                      marker={marker}
+                      selected={selected}
+                      onPick={onPick}
+                    />
                   ))}
                 </svg>
               </div>

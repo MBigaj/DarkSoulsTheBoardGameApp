@@ -12,6 +12,7 @@ import type {
   ForgedNode,
   ForgedTile,
   SetCode,
+  SpawnRole,
   TerrainName,
 } from '@/shared/api/types';
 import { SET_CODES, SET_NAMES } from '@/shared/lib/card-types';
@@ -113,8 +114,17 @@ export function terrainName(name: TerrainName): string {
   return TERRAIN_NAMES[name];
 }
 
-/** A node as drawn: its kind, centre and the label inside the marker ('' for none). */
-export type Marker = { kind: ForgedNode['kind']; x: number; y: number; label: string };
+/**
+ * A node as drawn: its kind, centre, the label inside the marker ('' for none) and, on a spawn
+ * node, the numbers of the enemies on it (clicking the marker opens the first).
+ */
+export type Marker = {
+  kind: ForgedNode['kind'];
+  x: number;
+  y: number;
+  label: string;
+  enemies: number[];
+};
 
 /**
  * Markers per map tile. Enemies are numbered 1… in `enemies` order (the roster uses the same
@@ -137,10 +147,12 @@ export function markers(encounter: ForgedEncounter): Map<number, Marker[]> {
     const list = tile.nodes.flatMap((node): Marker[] => {
       const { x, y } = nodeCentre(node.r, node.c);
       let label = '';
+      let enemies: number[] = [];
       if (node.kind === 'spawn') {
         // A spawn node nobody starts on stays as printed: a red marker would read as an enemy.
-        label = (onSpawn.get(`${String(tile.tile)}:${node.ref}`) ?? []).join(',');
-        if (!label) return [];
+        enemies = onSpawn.get(`${String(tile.tile)}:${node.ref}`) ?? [];
+        if (enemies.length === 0) return [];
+        label = enemies.join(',');
       } else if (node.kind === 'terrain') {
         label = terrainName(node.ref).charAt(0);
       } else if (node.kind === 'start' && encounter.partySize > starts) {
@@ -148,7 +160,7 @@ export function markers(encounter: ForgedEncounter): Map<number, Marker[]> {
         startIndex += 1;
         label = here > 1 ? String(here) : '';
       }
-      return [{ kind: node.kind, x, y, label }];
+      return [{ kind: node.kind, x, y, label, enemies }];
     });
     out.set(tile.tile, list);
   }
@@ -160,3 +172,26 @@ export function sharedStarts(party: number, nodes: number, index: number): numbe
   if (nodes <= 0) return 0;
   return Math.floor(party / nodes) + (index < party % nodes ? 1 : 0);
 }
+
+/** An enemy to place: its map number (1… in `enemies` order), card, tile and spawn node. */
+export type EnemyToPlace = { n: number; enemyId: string; tile: number; spawn: SpawnRole };
+
+/** "Enemies to place": enemies grouped by tile in play order; tiles without enemies are left out. */
+export function enemyGroups(
+  encounter: Pick<ForgedEncounter, 'tiles' | 'enemies'>,
+): { tile: number; tileId: string; enemies: EnemyToPlace[] }[] {
+  const numbered = encounter.enemies.map((enemy, i) => ({ n: i + 1, ...enemy }));
+  return [...encounter.tiles]
+    .sort((a, b) => a.tile - b.tile)
+    .map((tile) => ({
+      tile: tile.tile,
+      tileId: tile.tileId,
+      enemies: numbered.filter((enemy) => enemy.tile === tile.tile),
+    }))
+    .filter((group) => group.enemies.length > 0);
+}
+
+export const SPAWN_NAMES: Record<SpawnRole, string> = {
+  primary: 'Primary spawn',
+  secondary: 'Secondary spawn',
+};

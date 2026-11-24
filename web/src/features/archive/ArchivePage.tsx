@@ -38,7 +38,7 @@ import { useCommonFilters, type Update } from './useArchiveParams';
 import type { CloseUpState } from './CardTile';
 import styles from './ArchivePage.module.css';
 
-const CardCloseUp = lazy(() => import('./closeup/CardCloseUp'));
+const CardCloseUp = lazy(() => import('@/shared/ui/closeup/CardCloseUp'));
 
 const ALL = 'all';
 const KEEP: KeepFocusState = { keepFocus: true };

@@ -1,0 +1,205 @@
+/* ForgeFinal (24 Nov) "Enemies to place". */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.counts {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.875rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 40px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.groupLabel {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: var(--fs-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+/* A card: the face (lifts and glows on hover), then name and placement. */
+.card {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.face {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  transition:
+    transform var(--dur-lift) var(--ease-std),
+    box-shadow var(--dur-lift) var(--ease-std),
+    outline-color var(--dur-lift) var(--ease-std);
+}
+
+.card:hover .face {
+  transform: translateY(-6px) rotate(-0.5deg);
+  box-shadow: 0 22px 40px -20px var(--glow);
+}
+
+/* Selected (the last one looked at): outline and glow until another card is picked. */
+.card[aria-pressed='true'] .face {
+  outline-color: var(--accent-text);
+  box-shadow: 0 0 34px -4px var(--node-hot-glow);
+}
+
+/* The map marker's number. */
+.badge {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--node-spawn);
+  border: 2px solid var(--node-spawn-edge);
+  color: var(--node-spawn-text);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.name {
+  font-size: 1.125rem;
+  line-height: 1.1;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+/* Terrain: purple letter tokens as on the map. */
+.terrain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.terrainList {
+  display: contents;
+}
+
+.token {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+}
+
+.letter {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid var(--node-terrain);
+  color: var(--node-terrain-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+}
+
+.tile {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--muted);
+}
+
+/* Phones: two cards to a row, filling it. */
+@media (max-width: 479px) {
+  .panel {
+    padding: 14px;
+  }
+
+  .group {
+    flex: 1 1 100%;
+  }
+
+  .cards {
+    gap: 22px 14px;
+  }
+
+  .card {
+    width: calc((100% - 14px) / 2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+  }
+
+  .card:hover .face {
+    transform: none;
+  }
+}

@@ -3,7 +3,15 @@ import type { ForgedEncounter } from '@/shared/api/types';
 import level1 from '../../../test/fixtures/encounters/level-1.json';
 import level2 from '../../../test/fixtures/encounters/level-2.json';
 import level3 from '../../../test/fixtures/encounters/level-3.json';
-import { connectors, mapGrid, markers, sharedStarts, tileArt, tileLabel } from './mapLayout';
+import {
+  connectors,
+  enemyGroups,
+  mapGrid,
+  markers,
+  sharedStarts,
+  tileArt,
+  tileLabel,
+} from './mapLayout';
 
 const pair = level1 as unknown as ForgedEncounter;
 const lTurn = level2 as unknown as ForgedEncounter;
@@ -58,7 +66,9 @@ describe('markers', () => {
   it('numbers enemies in roster order; a spawn node lists everyone on it', () => {
     // level-2 enemies: 1 on T1 primary, 2 on T2 primary, 3 and 4 on T2 secondary.
     const tile2 = markers(lTurn).get(2) ?? [];
-    expect(tile2.filter((m) => m.kind === 'spawn').map((m) => m.label)).toEqual(['2', '3,4']);
+    const spawns = tile2.filter((m) => m.kind === 'spawn');
+    expect(spawns.map((m) => m.label)).toEqual(['2', '3,4']);
+    expect(spawns.map((m) => m.enemies)).toEqual([[2], [3, 4]]);
   });
 
   it('an empty spawn node is not drawn', () => {
@@ -75,6 +85,7 @@ describe('markers', () => {
       x: 4 / 6,
       y: 2 / 6,
       label: 'G',
+      enemies: [],
     });
   });
 
@@ -101,5 +112,25 @@ describe('tile ids', () => {
   it('unknown ids stay as they are and have no art', () => {
     expect(tileLabel('boss-arena')).toBe('boss-arena');
     expect(tileArt('boss-arena')).toBeNull();
+  });
+});
+
+describe('enemyGroups', () => {
+  it('groups numbered enemies by tile, in play order, skipping tiles without enemies', () => {
+    const groups = enemyGroups(lTurn);
+    expect(groups.map((g) => [g.tile, g.enemies.map((e) => e.n)])).toEqual([
+      [1, [1]],
+      [2, [2, 3, 4]],
+      [3, [5, 6, 7]],
+    ]);
+    expect(groups[1]?.enemies[1]).toMatchObject({ n: 3, tile: 2, spawn: 'secondary' });
+  });
+
+  it('numbers stay the map’s even when the enemies list is not in tile order', () => {
+    const shuffled = {
+      tiles: lTurn.tiles,
+      enemies: [lTurn.enemies[1], lTurn.enemies[0]].filter((e) => e !== undefined),
+    };
+    expect(enemyGroups(shuffled).map((g) => g.enemies.map((e) => e.n))).toEqual([[2], [1]]);
   });
 });
