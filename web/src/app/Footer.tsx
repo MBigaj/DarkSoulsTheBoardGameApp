@@ -1,6 +1,6 @@
 import styles from './Footer.module.css';
 
-/** Required on every page, printouts included: the site is unofficial and credits the rights holders. */
+/** Required on every page: the site is unofficial and credits the rights holders. */
 export function Footer() {
   return (
     <footer className={styles.footer}>

@@ -25,19 +25,3 @@
 .credit {
   max-width: 46rem;
 }
-
-/* Printed under the encounter card: the credit only, small. */
-@media print {
-  .inner {
-    padding: 12px 0 0;
-    font-size: 0.75rem;
-  }
-
-  .name {
-    font-size: 0.875rem;
-  }
-
-  .footer {
-    break-inside: avoid;
-  }
-}

@@ -42,6 +42,7 @@ export function EnemiesToPlace({
   const counts = [
     plural(encounter.enemies.length, 'enemy', 'enemies'),
     models === null ? null : plural(models, 'model', 'models'),
+    'click a card to look closer',
   ].filter(Boolean);
 
   return (
@@ -50,10 +51,7 @@ export function EnemiesToPlace({
         <h3 id="enemies-to-place" className={styles.title}>
           Enemies to place
         </h3>
-        <span className={styles.counts}>
-          {counts.join(' · ')}
-          <span className="no-print"> · click a card to look closer</span>
-        </span>
+        <span className={styles.counts}>{counts.join(' · ')}</span>
       </div>
       {failed && <p className={styles.note}>Enemy details couldn&apos;t be loaded.</p>}
 

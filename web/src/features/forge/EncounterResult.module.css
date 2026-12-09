@@ -198,10 +198,3 @@
   font-size: 0.8125rem;
   font-weight: 500;
 }
-
-@media print {
-  .frame,
-  .objective {
-    break-inside: avoid;
-  }
-}

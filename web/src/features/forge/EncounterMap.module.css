@@ -203,18 +203,3 @@
     display: none;
   }
 }
-
-/* On paper the map never scrolls; a tile is never split across pages. */
-@media print {
-  .scroller {
-    overflow: visible;
-  }
-
-  .tile {
-    break-inside: avoid;
-  }
-
-  .marker[data-hot] {
-    animation: none;
-  }
-}

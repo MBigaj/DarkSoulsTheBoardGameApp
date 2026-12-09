@@ -1,4 +1,3 @@
-import { cx } from '@/shared/lib/cx';
 import { lazy, Suspense, useRef, useState } from 'react';
 import type { Enemy, ForgedEncounter, SpecialRule } from '@/shared/api/types';
 import { useCatalog } from '@/shared/api/queries';
@@ -149,9 +148,9 @@ export function EncounterResult({ encounter }: { encounter: ForgedEncounter }) {
         )}
       </div>
 
-      <ForgeActions id={encounter.id} />
+      <ForgeActions />
 
-      <p className={cx(styles.note, 'no-print')}>
+      <p className={styles.note}>
         Real tiles from the data store, turned so their doorways meet. Enemies and terrain sit on
         each tile&apos;s printed spawn and terrain nodes; boss arenas are left out.
       </p>

@@ -1,4 +1,3 @@
-import { cx } from '@/shared/lib/cx';
 import { Link, NavLink } from 'react-router';
 import { FlameIcon } from '@/shared/ui/icons';
 import styles from './Navbar.module.css';
@@ -12,7 +11,7 @@ const LINKS = [
 /** Site header: diamond logo, wordmark, tagline and the main links. */
 export function Navbar() {
   return (
-    <header className={cx(styles.header, 'no-print')}>
+    <header className={styles.header}>
       <nav aria-label="Primary" className={styles.nav}>
         <Link to="/" className={styles.brand}>
           <span className={styles.logo} aria-hidden="true">

@@ -203,23 +203,3 @@
     transform: none;
   }
 }
-
-@media print {
-  /* No frame on paper: a frame split across pages would leave an empty box behind. */
-  .panel {
-    padding: 0;
-    border: 0;
-  }
-
-  /* The heading stays with the cards that follow it. */
-  .header,
-  .groupLabel {
-    break-after: avoid;
-  }
-
-  .group,
-  .card,
-  .terrain {
-    break-inside: avoid;
-  }
-}
