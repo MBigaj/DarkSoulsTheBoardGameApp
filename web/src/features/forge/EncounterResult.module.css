@@ -106,9 +106,9 @@
 }
 
 .details {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .column {
@@ -136,16 +136,12 @@
   color: var(--ornament);
 }
 
-.rules,
-.roster {
+.rules {
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-}
-
-.rules {
   gap: 8px;
 }
 
@@ -173,79 +169,32 @@
   color: var(--muted);
 }
 
-.roster {
-  gap: 6px;
-}
-
-.rosterNote {
-  margin: 0;
-  font-size: 0.875rem;
-  font-style: italic;
-  color: var(--muted);
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 56px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-}
-
-/* The marker as on the map, so a row can be found there. */
-.badge {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.badge[data-kind='spawn'] {
-  background: var(--node-spawn);
-  border-color: var(--node-spawn-edge);
-  color: var(--node-spawn-text);
-}
-
-.badge[data-kind='terrain'] {
-  border-color: var(--node-terrain);
-  color: var(--node-terrain-text);
-}
-
-.thumb {
-  flex: none;
-  width: 30px;
-  aspect-ratio: 614 / 850;
-}
-
-.thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.name {
-  flex: 1;
-  min-width: 0;
-  font-size: 1rem;
-}
-
-.tag {
-  flex: none;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
 .note {
   margin: 0;
   font-size: 0.875rem;
   color: var(--muted);
+}
+
+/* Close-up title: the enemy's map number, then its name. */
+.closeTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.closeBadge {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--node-spawn);
+  border: 2px solid var(--node-spawn-edge);
+  color: var(--node-spawn-text);
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }

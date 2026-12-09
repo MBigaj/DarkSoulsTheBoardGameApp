@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { describe, expect, it } from 'vitest';
-import { ArchivePage } from '../ArchivePage';
+import { ArchivePage } from './ArchivePage';
 
 /** Component test 2 (plan): Esc closes and focus returns to the tile; ←/→ turn the card. */
 function renderArchive(path: string) {

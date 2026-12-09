@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useBacks, useCard } from '@/shared/api/queries';
 import type { Card, CardBack } from '@/shared/api/types';
 import { backFor } from '@/shared/lib/backs';
@@ -15,19 +15,33 @@ type CardCloseUpProps = {
   id: string;
   /** The card from the catalog when it's cached; otherwise it's fetched (deep links). */
   cached: Card | undefined;
-  /** Display code ("TOG-012"), once the catalog is complete. */
-  code: string | undefined;
-  nameOf: NameOf;
   onClose: () => void;
-};
+} & (
+  | {
+      /** Archive caption: sets, display code ("TOG-012", once the catalog is complete), stats. */
+      code: string | undefined;
+      nameOf: NameOf;
+      caption?: never;
+    }
+  | {
+      /** A caption of the caller's own (the Forge's numbered enemy): title and meta line. */
+      caption: { title: ReactNode; meta: string };
+      code?: never;
+      nameOf?: never;
+    }
+);
 
 /** `{set}-{type}-{slug}`: the type sizes the card box while the card loads. */
 function typeOfId(id: string): CardType | undefined {
   return CARD_TYPES.find((type) => type === id.split('-')[1]);
 }
 
-/** Handoff "Card close-up": the card large, drag or flick to turn it over. Lazy chunk. */
-export default function CardCloseUp({ id, cached, code, nameOf, onClose }: CardCloseUpProps) {
+/**
+ * Handoff "Card close-up": the card large, drag or flick to turn it over. Lazy chunk. Used by the
+ * Archive and the Forge; `caption` swaps the Archive's name and meta line for the caller's.
+ */
+export default function CardCloseUp(props: CardCloseUpProps) {
+  const { id, cached, onClose } = props;
   const query = useCard(cached ? null : id);
   const card = cached ?? query.data;
   const backs = useBacks().data;
@@ -93,19 +107,21 @@ export default function CardCloseUp({ id, cached, code, nameOf, onClose }: CardC
 
         {card && (
           <div className={styles.info}>
-            <h2 className={styles.name}>{card.name}</h2>
+            <h2 className={styles.name}>{props.caption ? props.caption.title : card.name}</h2>
             <p className={styles.meta}>
               <TypeBadge type={card.type} {...badge(card)} />
               <span>
-                {[
-                  cardSets(card)
-                    .map((set) => SET_NAMES[set].name)
-                    .join(' · '),
-                  code,
-                  statLine(card, nameOf),
-                ]
-                  .filter(Boolean)
-                  .join(' · ')}
+                {props.caption
+                  ? props.caption.meta
+                  : [
+                      cardSets(card)
+                        .map((set) => SET_NAMES[set].name)
+                        .join(' · '),
+                      props.code,
+                      statLine(card, props.nameOf),
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
               </span>
             </p>
             <p className={styles.hint} aria-live="polite">

@@ -1,19 +1,17 @@
+import { lazy, Suspense, useRef, useState } from 'react';
 import type { Enemy, ForgedEncounter, SpecialRule } from '@/shared/api/types';
 import { useCatalog } from '@/shared/api/queries';
-import { imageUrl } from '@/shared/lib/card-image';
 import { KEYWORD_NAMES, SET_NAMES } from '@/shared/lib/card-types';
 import { DIFFICULTIES } from './controls';
+import { EnemiesToPlace } from './EnemiesToPlace';
 import { EncounterMap } from './EncounterMap';
 import styles from './EncounterResult.module.css';
-import { terrainName } from './mapLayout';
+import { enemyFallbackName } from './enemyNames';
+import { SPAWN_NAMES, tileLabel } from './mapLayout';
+
+const CardCloseUp = lazy(() => import('@/shared/ui/closeup/CardCloseUp'));
 
 const ROMAN = { 1: 'I', 2: 'II', 3: 'III' } as const;
-/** "tog-enemy-skeleton-soldier" → "Skeleton soldier": a name to show when the card can't be. */
-function enemyFallbackName(enemyId: string): string {
-  const slug = enemyId.replace(/^(sc|tog|pwa)-enemy-/, '').replace(/-/g, ' ');
-  return slug.charAt(0).toUpperCase() + slug.slice(1);
-}
-
 const plural = (n: number, one: string, many: string) => `${String(n)} ${n === 1 ? one : many}`;
 
 /** Objective in words. Survive has no turn count yet: the draft contract doesn't carry one. */
@@ -44,14 +42,39 @@ function ruleTag(rule: SpecialRule): string | null {
   return rule.tile === undefined ? withN : `${withN} · tile ${String(rule.tile)}`;
 }
 
-/** The forged encounter (ForgeFinal result): header, map, legend, objective, rules and roster. */
+/**
+ * The forged encounter (ForgeFinal, 24 Nov): header, map and key, the enemies to place (cards that
+ * open the close-up), objective and special rules. The picked enemy stays selected (outlined card,
+ * pulsing marker) until another is picked; keyed by encounter, so a new one starts clear.
+ */
 export function EncounterResult({ encounter }: { encounter: ForgedEncounter }) {
   const catalog = useCatalog('enemy');
+  const [selected, setSelected] = useState<number | null>(null);
+  const [open, setOpen] = useState(false);
+  const cardRefs = useRef(new Map<number, HTMLButtonElement>());
+  const pick = (n: number) => {
+    setSelected(n);
+    setOpen(true);
+  };
+  const close = () => {
+    setOpen(false);
+    // Back to the card, also when the close-up was opened from its map marker (not a tab stop).
+    const n = selected;
+    requestAnimationFrame(() => {
+      if (n !== null) cardRefs.current.get(n)?.focus();
+    });
+  };
   const enemies = new Map(
     catalog.cards
       .filter((card): card is Enemy => card.type === 'enemy')
       .map((card) => [card._id, card]),
   );
+  const closeUp =
+    selected === null
+      ? undefined
+      : encounter.enemies
+          .map((enemy, i) => ({ n: i + 1, ...enemy }))
+          .find((enemy) => enemy.n === selected);
   const level = DIFFICULTIES.find((d) => d.level === encounter.level);
 
   return (
@@ -70,7 +93,7 @@ export function EncounterResult({ encounter }: { encounter: ForgedEncounter }) {
           </span>
         </div>
 
-        <EncounterMap encounter={encounter} />
+        <EncounterMap encounter={encounter} selected={selected} onPick={pick} />
 
         <ul className={styles.legend} aria-label="Map key">
           {(
@@ -90,80 +113,86 @@ export function EncounterResult({ encounter }: { encounter: ForgedEncounter }) {
         </ul>
       </div>
 
-      <div className={styles.details}>
-        <div className={styles.column}>
-          <div className={styles.objective}>
-            <h3 className={styles.label}>Objective</h3>
-            <p>{objectiveText(encounter)}</p>
-            {encounter.trial && <p className={styles.trial}>Trial — {encounter.trial.objective}</p>}
-          </div>
-          {encounter.specialRules.length > 0 && (
-            <div className={styles.column}>
-              <h3 className={styles.label}>Special rules</h3>
-              <ul className={styles.rules}>
-                {encounter.specialRules.map((rule, i) => {
-                  const tag = ruleTag(rule);
-                  return (
-                    <li key={i}>
-                      {tag && <span className={styles.rule}>{tag}</span>}
-                      {rule.text && <span className={styles.ruleText}>{rule.text}</span>}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-        </div>
+      <EnemiesToPlace
+        encounter={encounter}
+        cards={enemies}
+        settled={catalog.complete || catalog.error !== null}
+        failed={catalog.error !== null}
+        selected={selected}
+        onPick={pick}
+        cardRefs={cardRefs}
+      />
 
-        <div className={styles.column}>
-          <h3 className={styles.label}>
-            Enemies ({encounter.enemies.length}) · Terrain ({encounter.terrain.length})
-          </h3>
-          {catalog.error && (
-            <p className={styles.rosterNote}>Enemy details couldn&apos;t be loaded.</p>
-          )}
-          <ul className={styles.roster}>
-            {encounter.enemies.map((entry, i) => {
-              const card = enemies.get(entry.enemyId);
-              const art = imageUrl(card?.art);
-              return (
-                <li key={`e${String(i)}`} className={styles.row}>
-                  <span className={styles.badge} data-kind="spawn" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <span className={styles.thumb}>
-                    {art && <img src={art} alt="" loading="lazy" />}
-                  </span>
-                  <span className={styles.name}>
-                    {card?.name ??
-                      (catalog.complete || catalog.error
-                        ? enemyFallbackName(entry.enemyId)
-                        : 'Loading…')}
-                  </span>
-                  <span className={styles.tag}>
-                    T{entry.tile}
-                    {card && ` · Threat ${String(card.threat)}`}
-                  </span>
-                </li>
-              );
-            })}
-            {encounter.terrain.map((entry, i) => (
-              <li key={`t${String(i)}`} className={styles.row}>
-                <span className={styles.badge} data-kind="terrain" aria-hidden="true">
-                  {terrainName(entry.name).charAt(0)}
-                </span>
-                <span className={styles.name}>{terrainName(entry.name)}</span>
-                <span className={styles.tag}>T{entry.tile} · Terrain</span>
-              </li>
-            ))}
-          </ul>
+      <div className={styles.details}>
+        <div className={styles.objective}>
+          <h3 className={styles.label}>Objective</h3>
+          <p>{objectiveText(encounter)}</p>
+          {encounter.trial && <p className={styles.trial}>Trial — {encounter.trial.objective}</p>}
         </div>
+        {encounter.specialRules.length > 0 && (
+          <div className={styles.column}>
+            <h3 className={styles.label}>Special rules</h3>
+            <ul className={styles.rules}>
+              {encounter.specialRules.map((rule, i) => {
+                const tag = ruleTag(rule);
+                return (
+                  <li key={i}>
+                    {tag && <span className={styles.rule}>{tag}</span>}
+                    {rule.text && <span className={styles.ruleText}>{rule.text}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
 
       <p className={styles.note}>
         Real tiles from the data store, turned so their doorways meet. Enemies and terrain sit on
         each tile&apos;s printed spawn and terrain nodes; boss arenas are left out.
       </p>
+
+      {open && closeUp && (
+        <Suspense fallback={null}>
+          <CardCloseUp
+            key={closeUp.n}
+            id={closeUp.enemyId}
+            cached={enemies.get(closeUp.enemyId)}
+            onClose={close}
+            caption={{
+              title: (
+                <span className={styles.closeTitle}>
+                  <span className={styles.closeBadge} aria-hidden="true">
+                    {closeUp.n}
+                  </span>
+                  <span className="visually-hidden">Enemy {closeUp.n}: </span>
+                  {enemies.get(closeUp.enemyId)?.name ?? enemyFallbackName(closeUp.enemyId)}
+                </span>
+              ),
+              meta: closeUpMeta(encounter, closeUp, enemies.get(closeUp.enemyId)),
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
+}
+
+/** "Tile 1 · SC 3B · Primary spawn · Threat 3 · Health 1 · 2 models" (stats once the card is known). */
+function closeUpMeta(
+  encounter: ForgedEncounter,
+  enemy: { tile: number; spawn: keyof typeof SPAWN_NAMES },
+  card: Enemy | undefined,
+): string {
+  const tile = encounter.tiles.find((t) => t.tile === enemy.tile);
+  return [
+    `Tile ${String(enemy.tile)}`,
+    tile ? tileLabel(tile.tileId) : null,
+    SPAWN_NAMES[enemy.spawn],
+    card ? `Threat ${String(card.threat)}` : null,
+    card ? `Health ${String(card.health)}` : null,
+    card ? `${String(card.models)} ${card.models === 1 ? 'model' : 'models'}` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 }

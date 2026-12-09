@@ -68,7 +68,7 @@ export function ForgePage() {
             {noPool && 'Pick at least one core set to forge from.'}
           </p>
           {shown ? (
-            <EncounterResult encounter={shown} />
+            <EncounterResult key={shown.id} encounter={shown} />
           ) : (
             <div className={styles.empty}>
               {id === null && <p>Choose a difficulty and forge an encounter.</p>}
