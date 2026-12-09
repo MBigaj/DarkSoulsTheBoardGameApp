@@ -2,8 +2,8 @@
  * Everything the Archive shows, derived on the client from the cached catalog (architecture
  * decision 4): sorted lists per type, the All-types overview, and tab and set counts.
  */
-import type { Card, CardOf, CardType, SetCode } from '@/shared/api/types';
-import { CARD_TYPES, cardSets, SET_CODES } from '@/shared/lib/card-types';
+import type { Card, CardOf, CardType } from '@/shared/api/types';
+import { CARD_TYPES } from '@/shared/lib/card-types';
 import { compareById } from '@/shared/lib/format';
 import { emptyValues } from '@/shared/lib/url-state';
 import {
@@ -67,16 +67,6 @@ export function tabCounts(
   } as Record<'all' | CardType, number>;
   for (const type of CARD_TYPES) {
     counts[type] = filterCards(type, cards, common, filtersOf(type), codes).length;
-  }
-  return counts;
-}
-
-/** Cards per core set, of one type or of all; a shared card counts under every set it ships in. */
-export function setCounts(cards: readonly Card[], type?: CardType): Record<SetCode, number> {
-  const counts = Object.fromEntries(SET_CODES.map((set) => [set, 0])) as Record<SetCode, number>;
-  for (const card of cards) {
-    if (type !== undefined && card.type !== type) continue;
-    for (const set of cardSets(card)) counts[set] += 1;
   }
   return counts;
 }

@@ -1,5 +1,5 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
-import { AppShell } from './AppShell';
+import { AppShell, type RouteHandle } from './AppShell';
 import { NotFound } from './NotFound';
 import { RouteError } from './RouteError';
 
@@ -16,6 +16,7 @@ const forge = async () => {
 const pages: RouteObject[] = [
   {
     index: true,
+    handle: { theme: 'abyss' } satisfies RouteHandle,
     lazy: async () => {
       const { HomePage } = await import('@/features/home/HomePage');
       return { Component: HomePage };

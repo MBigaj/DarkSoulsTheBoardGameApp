@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 import styles from './AppShell.module.css';
@@ -7,11 +7,25 @@ import styles from './AppShell.module.css';
 /** Navigation that should keep focus where it is (e.g. archive tabs) passes this in `state`. */
 export type KeepFocusState = { keepFocus?: boolean };
 
+/** A route's `handle`. `theme` swaps the palette for the whole shell (tokens.css, `[data-theme]`). */
+export type RouteHandle = { theme?: 'abyss' };
+
+/** The deepest matched route's theme. Known from the route table, so it applies on the first paint. */
+function useRouteTheme(): RouteHandle['theme'] {
+  const matches = useMatches();
+  for (let i = matches.length - 1; i >= 0; i -= 1) {
+    const theme = (matches[i]?.handle as RouteHandle | undefined)?.theme;
+    if (theme !== undefined) return theme;
+  }
+  return undefined;
+}
+
 /** Navbar, the routed page in <main>, footer. Route errors render inside <main> too. */
 export function AppShell() {
   const location = useLocation();
   const { pathname } = location;
   const keepFocus = (location.state as KeepFocusState | null)?.keepFocus === true;
+  const theme = useRouteTheme();
   const mainRef = useRef<HTMLElement>(null);
   const shownPath = useRef(pathname);
 
@@ -28,7 +42,7 @@ export function AppShell() {
   }, [pathname]);
 
   return (
-    <div className={styles.shell}>
+    <div className={styles.shell} data-theme={theme}>
       <a href="#main" className={styles.skip}>
         Skip to content
       </a>

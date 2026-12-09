@@ -1,0 +1,178 @@
+/* Dragon hero, as on the board HomeAbyssMotion (split layout, 1440px). */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 860px;
+}
+
+/* The art: right 66%, fading in from the left and out at the bottom. */
+.art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 66%;
+  height: 100%;
+  overflow: hidden;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 38%),
+    linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 36%;
+  display: block;
+}
+
+/* Glow behind the title, breathing slowly. */
+.aura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 45% 55% at 30% 45%, var(--hero-glow), transparent 70%);
+  animation: breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Keeps the navbar edge readable over the art. */
+.topShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.45) 0%, transparent 22%);
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 4;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 150px var(--gutter) 0;
+}
+
+.text {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 160px;
+}
+
+.divider > span:not(.diamond) {
+  flex: 1;
+  height: 1px;
+  background: var(--ornament);
+  opacity: 0.6;
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ornament);
+  transform: rotate(45deg);
+}
+
+.title {
+  font-size: clamp(2.8rem, 6.2vw, 5.8rem);
+  line-height: 1.02;
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+  text-shadow: 0 4px 30px rgb(0 0 0 / 0.7);
+}
+
+.lede {
+  max-width: 32rem;
+  font-size: var(--fs-lede);
+  font-style: italic;
+  color: var(--muted);
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.8);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Scoped under .actions so they beat Button's own rules whatever order the stylesheets load in. */
+.actions .primary,
+.actions .ghost {
+  min-height: 50px;
+  padding: 0 28px;
+}
+
+.actions .primary {
+  box-shadow: 0 0 32px -6px var(--glow);
+}
+
+.actions .ghost {
+  background: rgb(0 0 0 / 0.35);
+}
+
+.actions .ghost:hover {
+  background: var(--panel2);
+}
+
+/*
+ * Phones and narrow tablets: no room beside the text, so the dragon fills the hero behind it,
+ * dimmed, and only fades out at the bottom.
+ */
+@media (max-width: 760px) {
+  .hero {
+    min-height: 680px;
+  }
+
+  .art {
+    width: 100%;
+    mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+    mask-composite: add;
+  }
+
+  .media {
+    object-position: 62% 30%;
+    filter: brightness(0.55);
+  }
+
+  /* Darker on the text side, so the lede stays readable over the beam. */
+  .art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--bg) 75%, transparent),
+      color-mix(in srgb, var(--bg) 20%, transparent) 85%
+    );
+  }
+
+  .inner {
+    padding-top: 96px;
+  }
+
+  .aura {
+    background: radial-gradient(ellipse 80% 45% at 30% 40%, var(--hero-glow), transparent 70%);
+  }
+}
