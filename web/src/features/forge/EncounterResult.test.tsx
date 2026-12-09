@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { api } from '@/shared/api/api';
 import type { ForgedEncounter } from '@/shared/api/types';
@@ -16,7 +17,9 @@ function renderResult() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <EncounterResult encounter={encounter} />
+      <MemoryRouter>
+        <EncounterResult encounter={encounter} />
+      </MemoryRouter>
     </QueryClientProvider>,
   );
 }
@@ -39,7 +42,9 @@ describe('Enemies to place', () => {
       screen.getByRole('button', { name: /^Enemy 1:\s?Skeleton soldier,\s?Primary spawn$/ }),
     ).toBeInTheDocument();
     // Models are only counted from known cards.
-    expect(screen.getByText('7 enemies · click a card to look closer')).toBeInTheDocument();
+    const counts = screen.getByText(/^7 enemies/);
+    expect(counts).toHaveTextContent('7 enemies · click a card to look closer');
+    expect(counts).not.toHaveTextContent('model');
   });
 
   it('a card opens the close-up; Esc closes it, focus returns and the card stays selected', async () => {

@@ -1,3 +1,4 @@
+import { cx } from '@/shared/lib/cx';
 import { useEffect, useRef } from 'react';
 import { Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { Footer } from './Footer';
@@ -29,7 +30,7 @@ export function AppShell() {
 
   return (
     <div className={styles.shell}>
-      <a href="#main" className={styles.skip}>
+      <a href="#main" className={cx(styles.skip, 'no-print')}>
         Skip to content
       </a>
       <Navbar />

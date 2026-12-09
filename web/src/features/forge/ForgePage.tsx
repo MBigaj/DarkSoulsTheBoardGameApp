@@ -43,11 +43,13 @@ export function ForgePage() {
   return (
     <>
       <title>Encounter Forge · Bonfire Ledger</title>
-      <PageHeader
-        crumbs={['Compendium', 'Encounter forge']}
-        title="Encounter Forge"
-        lede="New encounters from every enemy, tile, terrain token and keyword in your pool."
-      />
+      <div className="no-print">
+        <PageHeader
+          crumbs={['Compendium', 'Encounter forge']}
+          title="Encounter Forge"
+          lede="New encounters from every enemy, tile, terrain token and keyword in your pool."
+        />
+      </div>
       <div className={styles.main}>
         <ForgeRail
           controls={controls}

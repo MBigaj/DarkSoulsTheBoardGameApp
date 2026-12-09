@@ -13,15 +13,15 @@ import { ForgePage } from './ForgePage';
  */
 const result = level1 as unknown as ForgedEncounter;
 
-function renderForge() {
+function renderForge(start = '/forge') {
   const generate = vi.spyOn(api, 'generateEncounter').mockResolvedValue(result);
-  vi.spyOn(api, 'getEncounter').mockResolvedValue(result);
+  const getEncounter = vi.spyOn(api, 'getEncounter').mockResolvedValue(result);
   const router = createMemoryRouter(
     [
       { path: '/forge', Component: ForgePage },
       { path: '/forge/:id', Component: ForgePage },
     ],
-    { initialEntries: ['/forge'] },
+    { initialEntries: [start] },
   );
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
@@ -44,7 +44,7 @@ function renderForge() {
     await screen.findByRole('img', { name: /^Map of 2 tiles/ });
     return generate.mock.calls[calls]?.[0];
   };
-  return { rail, pick, forge };
+  return { rail, pick, forge, getEncounter };
 }
 
 afterEach(() => {
@@ -85,5 +85,11 @@ describe('Forge page: the request matches the rail', () => {
     fireEvent.click(rail.getByRole('button', { name: 'By difficulty' }));
     fireEvent.click(rail.getByRole('button', { name: 'Custom' }));
     expect(await forge()).toEqual(first);
+  });
+
+  it('opening /forge/:id (a reload or a shared link) shows that encounter', async () => {
+    const { getEncounter } = renderForge(`/forge/${result.id}`);
+    expect(await screen.findByRole('img', { name: /^Map of 2 tiles/ })).toBeInTheDocument();
+    expect(getEncounter).toHaveBeenCalledWith(result.id);
   });
 });

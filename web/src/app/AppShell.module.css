@@ -33,3 +33,11 @@
   transform: none;
   color: var(--on-accent);
 }
+
+/* On paper the page is as long as its content: the footer follows it, not the viewport. */
+@media print {
+  .shell {
+    display: block;
+    min-height: 0;
+  }
+}

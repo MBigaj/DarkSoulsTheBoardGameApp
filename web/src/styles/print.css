@@ -1,0 +1,36 @@
+/*
+ * Printing. The dark theme would print as pale text on white paper, so print swaps in a light
+ * palette; map markers keep their fixed node colours, and colours print exactly (badges, fills).
+ * Anything marked `.no-print` (site chrome, controls, actions) is left off the page.
+ */
+@media print {
+  :root {
+    --bg: #fff;
+    --panel: #fff;
+    --panel2: #fff;
+    --border: #8c8279;
+    --line: #c9c1b8;
+    --text: #1a1514;
+    --muted: #4f4740;
+    --accent-text: #9e2a2f;
+    --ornament: #7d6630;
+    --tint: #f4eaea;
+    --glow: transparent;
+    --node-hot-glow: transparent;
+    /* Ringed markers sit on a light scrim so the ring and letter read on any tile art. */
+    --node-scrim: rgba(255, 255, 255, 0.8);
+    --node-terrain-text: #6b2f8a;
+  }
+
+  @page {
+    margin: 12mm;
+  }
+
+  html {
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

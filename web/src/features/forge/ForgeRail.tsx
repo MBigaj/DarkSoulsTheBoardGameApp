@@ -1,3 +1,4 @@
+import { cx } from '@/shared/lib/cx';
 import type { Dispatch, SyntheticEvent } from 'react';
 import type { EncounterLevel, Objective, PartySize } from '@/shared/api/types';
 import { SET_NAMES } from '@/shared/lib/card-types';
@@ -84,7 +85,7 @@ export function ForgeRail({ controls, dispatch, onMode, onForge, forging, error 
   };
 
   return (
-    <aside className={styles.rail} aria-label="Forge settings">
+    <aside className={cx(styles.rail, 'no-print')} aria-label="Forge settings">
       <form className={styles.form} onSubmit={submit}>
         <div role="group" aria-label="Generator mode" className={styles.modes}>
           {MODES.map(({ mode, label }) => (

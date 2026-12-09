@@ -1,0 +1,75 @@
+/* ForgeFinal result actions: ghost chips, 44px. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.action {
+  min-height: var(--tap-min);
+  padding: 0 18px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Not built yet: stays focusable (so it can say why), looks and acts inert. */
+.action[aria-disabled='true'] {
+  color: var(--muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.action[aria-disabled='true']:hover {
+  border-color: var(--border);
+  background: transparent;
+}
+
+.soon {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+/* Toast: bottom centre, over the page. Empty and invisible between messages; the live region
+   itself stays in the page so each message is announced. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 20;
+  max-width: min(92vw, 480px);
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-hover) var(--ease-std),
+    translate var(--dur-hover) var(--ease-std);
+}
+
+.toast[data-shown] {
+  opacity: 1;
+  translate: -50% -6px;
+}
+
+.toast span {
+  display: block;
+  padding: 12px 18px;
+  border: 1px solid var(--ornament);
+  background: var(--panel);
+  box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.8);
+  color: var(--text);
+  font-size: 1rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+
+  .toast[data-shown] {
+    translate: -50% 0;
+  }
+}

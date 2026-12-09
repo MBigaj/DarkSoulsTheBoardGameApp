@@ -1,9 +1,11 @@
+import { cx } from '@/shared/lib/cx';
 import { lazy, Suspense, useRef, useState } from 'react';
 import type { Enemy, ForgedEncounter, SpecialRule } from '@/shared/api/types';
 import { useCatalog } from '@/shared/api/queries';
 import { KEYWORD_NAMES, SET_NAMES } from '@/shared/lib/card-types';
 import { DIFFICULTIES } from './controls';
 import { EnemiesToPlace } from './EnemiesToPlace';
+import { ForgeActions } from './ForgeActions';
 import { EncounterMap } from './EncounterMap';
 import styles from './EncounterResult.module.css';
 import { enemyFallbackName } from './enemyNames';
@@ -147,7 +149,9 @@ export function EncounterResult({ encounter }: { encounter: ForgedEncounter }) {
         )}
       </div>
 
-      <p className={styles.note}>
+      <ForgeActions id={encounter.id} />
+
+      <p className={cx(styles.note, 'no-print')}>
         Real tiles from the data store, turned so their doorways meet. Enemies and terrain sit on
         each tile&apos;s printed spawn and terrain nodes; boss arenas are left out.
       </p>
