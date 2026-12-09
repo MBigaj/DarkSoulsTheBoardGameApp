@@ -24,11 +24,6 @@
   cursor: not-allowed;
 }
 
-.action[aria-disabled='true']:hover {
-  border-color: var(--border);
-  background: transparent;
-}
-
 .soon {
   font-family: var(--font-mono);
   font-size: var(--fs-label);

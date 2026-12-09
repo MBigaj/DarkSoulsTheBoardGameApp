@@ -13,9 +13,12 @@ import { ForgePage } from './ForgePage';
  */
 const result = level1 as unknown as ForgedEncounter;
 
-function renderForge(start = '/forge') {
+function renderForge(
+  start = '/forge',
+  load: () => Promise<ForgedEncounter> = () => Promise.resolve(result),
+) {
   const generate = vi.spyOn(api, 'generateEncounter').mockResolvedValue(result);
-  const getEncounter = vi.spyOn(api, 'getEncounter').mockResolvedValue(result);
+  const getEncounter = vi.spyOn(api, 'getEncounter').mockImplementation(load);
   const router = createMemoryRouter(
     [
       { path: '/forge', Component: ForgePage },
@@ -91,5 +94,12 @@ describe('Forge page: the request matches the rail', () => {
     const { getEncounter } = renderForge(`/forge/${result.id}`);
     expect(await screen.findByRole('img', { name: /^Map of 2 tiles/ })).toBeInTheDocument();
     expect(getEncounter).toHaveBeenCalledWith(result.id);
+  });
+
+  it("a /forge/:id that can't be loaded (a bad or expired link) says so", async () => {
+    renderForge('/forge/missing', () => Promise.reject(new Error('not found')));
+    expect(await screen.findByText("This encounter couldn't be found.")).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: /^Map of/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('Loading the encounter…')).not.toBeInTheDocument();
   });
 });

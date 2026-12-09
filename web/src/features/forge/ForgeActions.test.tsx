@@ -7,5 +7,7 @@ describe('Forge actions', () => {
     render(<ForgeActions />);
     const later = screen.getByRole('button', { name: /^Add to campaign track,\s?Coming later$/ });
     expect(later).toHaveAttribute('aria-disabled', 'true');
+    // aria-disabled, not disabled: it stays focusable so it can say why it does nothing.
+    expect(later).not.toBeDisabled();
   });
 });
