@@ -1,0 +1,32 @@
+/* ForgeFinal result actions: ghost chips, 44px. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.action {
+  min-height: var(--tap-min);
+  padding: 8px 18px;
+  /* Buttons don't wrap by default; on a phone this one is wider than the screen. */
+  flex-wrap: wrap;
+  row-gap: 2px;
+  white-space: normal;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* Not built yet: stays focusable (so it can say why), looks and acts inert. */
+.action[aria-disabled='true'] {
+  color: var(--muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.soon {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}

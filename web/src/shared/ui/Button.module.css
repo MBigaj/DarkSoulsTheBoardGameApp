@@ -25,7 +25,7 @@
   font-weight: 700;
 }
 
-.primary:hover:not(:disabled) {
+.primary:hover:not(:disabled, [aria-disabled='true']) {
   color: var(--on-accent);
   filter: brightness(1.12);
   box-shadow: 0 12px 30px -12px var(--glow);
@@ -38,7 +38,7 @@
   font-weight: 600;
 }
 
-.ghost:hover:not(:disabled) {
+.ghost:hover:not(:disabled, [aria-disabled='true']) {
   color: var(--text);
   border-color: var(--ornament);
   background: var(--panel2);

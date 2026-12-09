@@ -4,6 +4,7 @@ import { useCatalog } from '@/shared/api/queries';
 import { KEYWORD_NAMES, SET_NAMES } from '@/shared/lib/card-types';
 import { DIFFICULTIES } from './controls';
 import { EnemiesToPlace } from './EnemiesToPlace';
+import { ForgeActions } from './ForgeActions';
 import { EncounterMap } from './EncounterMap';
 import styles from './EncounterResult.module.css';
 import { enemyFallbackName } from './enemyNames';
@@ -146,6 +147,8 @@ export function EncounterResult({ encounter }: { encounter: ForgedEncounter }) {
           </div>
         )}
       </div>
+
+      <ForgeActions />
 
       <p className={styles.note}>
         Real tiles from the data store, turned so their doorways meet. Enemies and terrain sit on
