@@ -29,6 +29,8 @@
   pointer-events: none;
   background: linear-gradient(200deg, var(--beam) 0%, transparent 60%);
   filter: blur(40px);
+  /* Resting level inside the breathing range: what reduced motion shows. */
+  opacity: 0.7;
   animation: breathe 6s ease-in-out infinite;
 }
 
