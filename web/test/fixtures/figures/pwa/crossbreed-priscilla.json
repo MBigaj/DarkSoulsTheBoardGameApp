@@ -1,0 +1,10 @@
+{
+  "slug": "crossbreed-priscilla",
+  "name": "Crossbreed Priscilla",
+  "kind": "boss",
+  "set": "pwa",
+  "tier": "main",
+  "cardId": "pwa-boss-crossbreed-priscilla",
+  "boss": "crossbreed-priscilla",
+  "model": null
+}

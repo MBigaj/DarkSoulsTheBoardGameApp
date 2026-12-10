@@ -1,0 +1,8 @@
+{
+  "slug": "engorged-zombie",
+  "name": "Engorged Zombie",
+  "kind": "enemy",
+  "set": "pwa",
+  "cardId": "pwa-enemy-engorged-zombie",
+  "model": null
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "bonewheel-skeleton",
+  "name": "Bonewheel Skeleton",
+  "kind": "enemy",
+  "set": "pwa",
+  "cardId": "pwa-enemy-bonewheel-skeleton",
+  "model": null
+}

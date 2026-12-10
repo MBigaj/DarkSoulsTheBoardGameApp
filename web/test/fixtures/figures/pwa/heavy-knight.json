@@ -1,0 +1,10 @@
+{
+  "slug": "heavy-knight",
+  "name": "Heavy Knight",
+  "kind": "boss",
+  "set": "pwa",
+  "tier": "mini",
+  "cardId": "pwa-boss-heavy-knight",
+  "boss": "heavy-knight",
+  "model": null
+}

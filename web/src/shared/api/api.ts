@@ -13,6 +13,7 @@ import type {
   CardPage,
   ClassDef,
   DiceTable,
+  FigureDef,
   ForgedEncounter,
   ForgeRequest,
 } from './types';
@@ -26,11 +27,13 @@ export interface Api {
   listBacks(): Promise<CardBack[]>;
   getDice(): Promise<DiceTable>;
   listClasses(): Promise<ClassDef[]>;
+  /** Every figure (one per class, enemy and boss), in no particular order. */
+  listFigures(): Promise<FigureDef[]>;
   generateEncounter(request: ForgeRequest): Promise<ForgedEncounter>;
   getEncounter(id: string): Promise<ForgedEncounter>;
 }
 
-export type EndpointGroup = 'cards' | 'dice' | 'classes' | 'encounters';
+export type EndpointGroup = 'cards' | 'dice' | 'classes' | 'figures' | 'encounters';
 
 const GROUP: Record<keyof Api, EndpointGroup> = {
   listCards: 'cards',
@@ -38,6 +41,7 @@ const GROUP: Record<keyof Api, EndpointGroup> = {
   listBacks: 'cards',
   getDice: 'dice',
   listClasses: 'classes',
+  listFigures: 'figures',
   generateEncounter: 'encounters',
   getEncounter: 'encounters',
 };
@@ -65,6 +69,7 @@ export const api: Api = {
   listBacks: async () => (await implementation('listBacks')).listBacks(),
   getDice: async () => (await implementation('getDice')).getDice(),
   listClasses: async () => (await implementation('listClasses')).listClasses(),
+  listFigures: async () => (await implementation('listFigures')).listFigures(),
   generateEncounter: async (request) =>
     (await implementation('generateEncounter')).generateEncounter(request),
   getEncounter: async (id) => (await implementation('getEncounter')).getEncounter(id),

@@ -1,0 +1,10 @@
+{
+  "slug": "black-knight",
+  "name": "Black Knight",
+  "kind": "boss",
+  "set": "tog",
+  "tier": "mini",
+  "cardId": "tog-boss-black-knight",
+  "boss": "black-knight",
+  "model": null
+}

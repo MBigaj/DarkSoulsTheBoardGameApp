@@ -14,6 +14,7 @@ export const queryKeys = {
   backs: ['backs'] as const,
   dice: ['dice'] as const,
   classes: ['classes'] as const,
+  figures: ['figures'] as const,
   encounter: (id: string) => ['encounters', id] as const,
 };
 
@@ -71,6 +72,15 @@ export function useClasses() {
   return useQuery({
     queryKey: queryKeys.classes,
     queryFn: () => api.listClasses(),
+    staleTime: Infinity,
+  });
+}
+
+/** Every figure (one per class, enemy and boss). */
+export function useFigures() {
+  return useQuery({
+    queryKey: queryKeys.figures,
+    queryFn: () => api.listFigures(),
     staleTime: Infinity,
   });
 }

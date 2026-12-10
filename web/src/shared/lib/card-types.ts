@@ -24,6 +24,18 @@ export function cardSets(card: { set: CardSet; sets?: readonly SetCode[] }): rea
   return card.sets === undefined ? [] : card.sets;
 }
 
+/** Sets shown: `sets` empty in the URL means every set. */
+export function shownSets(sets: readonly SetCode[]): readonly SetCode[] {
+  return sets.length === 0 ? SET_CODES : sets;
+}
+
+/** Ticking or unticking one set; all three ticked is written as "no set filter". */
+export function toggleSet(sets: readonly SetCode[], set: SetCode): SetCode[] {
+  const shown = shownSets(sets);
+  const next = shown.includes(set) ? shown.filter((s) => s !== set) : [...shown, set];
+  return next.length === SET_CODES.length ? [] : SET_CODES.filter((s) => next.includes(s));
+}
+
 /** Cards per core set, of one type or of all; a shared card counts under every set it ships in. */
 export function setCounts(cards: readonly Card[], type?: CardType): Record<SetCode, number> {
   const counts = Object.fromEntries(SET_CODES.map((set) => [set, 0])) as Record<SetCode, number>;

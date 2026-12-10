@@ -1,0 +1,8 @@
+{
+  "slug": "skeleton-archer",
+  "name": "Skeleton Archer",
+  "kind": "enemy",
+  "set": "tog",
+  "cardId": "tog-enemy-skeleton-archer",
+  "model": null
+}

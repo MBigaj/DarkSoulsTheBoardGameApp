@@ -4,7 +4,7 @@ import { NotFound } from '@/app/NotFound';
 import type { KeepFocusState } from '@/app/AppShell';
 import { useCatalog, useClasses } from '@/shared/api/queries';
 import type { CardType } from '@/shared/api/types';
-import { setCounts } from '@/shared/lib/card-types';
+import { setCounts, toggleSet } from '@/shared/lib/card-types';
 import { displayCodes, type NameOf } from '@/shared/lib/format';
 import { pickParams, readParams } from '@/shared/lib/url-state';
 import { PageHeader } from '@/shared/ui/PageHeader';
@@ -13,7 +13,7 @@ import { Tabs } from '@/shared/ui/Tabs';
 import { ArchiveToolbar } from './ArchiveToolbar';
 import { availableOptions, cardsOfType, overview, PREVIEW, sortCards, tabCounts } from './catalog';
 import { FilterRail } from './FilterRail';
-import { activeChips, railFacets, toggleSet, type DataOptions } from './rail';
+import { activeChips, railFacets, type DataOptions } from './rail';
 import {
   commonFields,
   rememberFilters,

@@ -1,0 +1,8 @@
+{
+  "slug": "crossbow-hollow",
+  "name": "Crossbow Hollow",
+  "kind": "enemy",
+  "set": "sc",
+  "cardId": "sc-enemy-crossbow-hollow",
+  "model": null
+}

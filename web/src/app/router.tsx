@@ -12,6 +12,11 @@ const forge = async () => {
   return { Component: ForgePage };
 };
 
+const figures = async () => {
+  const { FiguresPage } = await import('@/features/figures/FiguresPage');
+  return { Component: FiguresPage };
+};
+
 // One lazy chunk per page. Archive, Characters and Forge are placeholders until their milestones.
 const pages: RouteObject[] = [
   {
@@ -33,6 +38,7 @@ const pages: RouteObject[] = [
   },
   { path: 'forge', lazy: forge },
   { path: 'forge/:id', lazy: forge },
+  { path: 'figures', lazy: figures },
   // Dev-only style sheet; the branch is dropped from production builds.
   ...(import.meta.env.DEV
     ? [

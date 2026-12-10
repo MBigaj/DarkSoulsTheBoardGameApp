@@ -1,0 +1,10 @@
+{
+  "slug": "executioner-smough",
+  "name": "Executioner Smough",
+  "kind": "boss",
+  "set": "sc",
+  "tier": "main",
+  "cardId": "sc-boss-executioner-smough",
+  "boss": "ornstein-and-smough",
+  "model": null
+}

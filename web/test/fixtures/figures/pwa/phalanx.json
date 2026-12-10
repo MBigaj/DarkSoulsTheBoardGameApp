@@ -1,0 +1,8 @@
+{
+  "slug": "phalanx",
+  "name": "Phalanx",
+  "kind": "enemy",
+  "set": "pwa",
+  "cardId": "pwa-enemy-phalanx",
+  "model": null
+}

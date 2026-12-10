@@ -1,0 +1,10 @@
+{
+  "slug": "titanite-demon",
+  "name": "Titanite Demon",
+  "kind": "boss",
+  "set": "sc",
+  "tier": "mini",
+  "cardId": "sc-boss-titanite-demon",
+  "boss": "titanite-demon",
+  "model": null
+}

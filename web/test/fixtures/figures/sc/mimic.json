@@ -1,0 +1,8 @@
+{
+  "slug": "mimic",
+  "name": "Mimic",
+  "kind": "enemy",
+  "set": "sc",
+  "cardId": "sc-enemy-mimic",
+  "model": null
+}

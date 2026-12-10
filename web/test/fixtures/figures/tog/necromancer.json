@@ -1,0 +1,8 @@
+{
+  "slug": "necromancer",
+  "name": "Necromancer",
+  "kind": "enemy",
+  "set": "tog",
+  "cardId": "tog-enemy-necromancer",
+  "model": null
+}

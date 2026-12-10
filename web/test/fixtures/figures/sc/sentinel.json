@@ -1,0 +1,8 @@
+{
+  "slug": "sentinel",
+  "name": "Sentinel",
+  "kind": "enemy",
+  "set": "sc",
+  "cardId": "sc-enemy-sentinel",
+  "model": null
+}

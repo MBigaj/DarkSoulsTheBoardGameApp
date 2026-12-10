@@ -79,6 +79,7 @@
 
   --fs-hero: clamp(2.8rem, 6.2vw, 5.8rem); /* Home title (board HomeAbyssMotion) */
   --fs-h1: 3.375rem; /* 54px */
+  --fs-band-title: clamp(2.8rem, 5vw, 4.4rem); /* glowing header bands (Abyss boards) */
   --fs-h2: 2.75rem; /* 44px */
   --fs-heading: 1.375rem; /* 22px; panel and section headings, 21–24px */
   --fs-nav: 0.9375rem; /* 15px */
