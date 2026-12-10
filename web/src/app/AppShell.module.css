@@ -1,5 +1,8 @@
 .shell {
   min-height: 100svh;
+  /* Repaints the ground when a route's theme redefines the tokens. */
+  background: var(--bg);
+  color: var(--text);
   display: flex;
   flex-direction: column;
 }

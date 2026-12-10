@@ -3,7 +3,8 @@ import type { CardType } from '@/shared/api/types';
 import { displayCodes } from '@/shared/lib/format';
 import { emptyValues } from '@/shared/lib/url-state';
 import { fixtureCards } from '@/test/fixture-cards';
-import { availableOptions, cardsOfType, overview, setCounts, tabCounts } from './catalog';
+import { setCounts } from '@/shared/lib/card-types';
+import { availableOptions, cardsOfType, overview, tabCounts } from './catalog';
 import { railFacets } from './rail';
 import { commonFields, typeFields, type CommonFilters, type TypeFilters } from './filters';
 

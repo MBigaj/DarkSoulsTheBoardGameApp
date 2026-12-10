@@ -1,42 +1,32 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router';
-import { ButtonLink } from '@/shared/ui/Button';
+import { useCatalog } from '@/shared/api/queries';
 import { Eyebrow } from '@/shared/ui/Eyebrow';
-import { LATER, SETS, TOOLS, type CoreSet } from './content';
-import { HeroArt } from './HeroArt';
-import { ToolIcon } from './ToolIcon';
 import { Frame } from '@/shared/ui/Frame';
+import { Particles } from '@/shared/ui/Particles';
 import { StoreImage } from '@/shared/ui/StoreImage';
+import { COUNT_LABELS, LATER, SETS, TOOLS, setCountRows, type CoreSet } from './content';
+import { DragonHero } from './DragonHero';
+import { ToolIcon } from './ToolIcon';
 import styles from './HomePage.module.css';
 
+/** Home (board HomeAbyssMotion): the dragon hero, the three pillars and the three core sets. */
 export function HomePage() {
+  const { cards, complete, error } = useCatalog();
+  const counts = useMemo(() => (complete ? setCountRows(cards) : null), [cards, complete]);
+  // Until the catalog is in, each count holds its place; if it fails, a dash, never a spinner.
+  const pending = counts === null && !error;
+
   return (
-    <>
+    <div className={styles.page}>
       <title>Bonfire Ledger</title>
 
-      <section className={styles.hero} aria-labelledby="home-title">
-        <div className={styles.heroInner}>
-          <span className={styles.divider} aria-hidden="true">
-            <span />
-            <span className={styles.diamond} />
-            <span />
-          </span>
-          <h1 id="home-title" className={styles.title}>
-            Rest at the bonfire.
-            <br />
-            Plan the descent.
-          </h1>
-          <p className={styles.lede}>
-            Every card, class and encounter from the three core sets, kept in one ledger.
-          </p>
-          <div className={styles.actions}>
-            <ButtonLink to="/cards">Open the archive</ButtonLink>
-            <ButtonLink to="/forge" variant="ghost">
-              Forge an encounter
-            </ButtonLink>
-          </div>
-          <HeroArt className={styles.keyArt} />
-        </div>
-      </section>
+      {/* Page-wide atmosphere: glow carried down from the hero, a slow beam, rising embers. */}
+      <div className={styles.glow} aria-hidden="true" />
+      <div className={styles.beam} aria-hidden="true" />
+      <Particles className={styles.particles} />
+
+      <DragonHero />
 
       <section className={styles.section} aria-labelledby="tools-title">
         <div className={styles.headingCentred}>
@@ -97,11 +87,21 @@ export function HomePage() {
                 </h3>
                 <p className={styles.setLine}>{set.line}</p>
               </div>
-              <dl className={styles.counts}>
-                {set.counts.map(([label, value]) => (
+              <dl className={styles.counts} aria-busy={pending}>
+                {COUNT_LABELS.map((label, i) => (
                   <div key={label} className={styles.count}>
                     <dt className={styles.countLabel}>{label}</dt>
-                    <dd>{value}</dd>
+                    <dd>
+                      {counts ? (
+                        counts[set.code][i]
+                      ) : pending ? (
+                        <span className={styles.countPending}>
+                          <span className="visually-hidden">Loading</span>
+                        </span>
+                      ) : (
+                        '—'
+                      )}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -109,7 +109,7 @@ export function HomePage() {
           ))}
         </ul>
       </section>
-    </>
+    </div>
   );
 }
 

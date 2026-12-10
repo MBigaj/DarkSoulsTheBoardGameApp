@@ -1,4 +1,4 @@
-import type { SpecialRuleKeyword } from '@/shared/api/types';
+import type { Card, SpecialRuleKeyword } from '@/shared/api/types';
 
 /** The six card types, as stored in card JSON (`type`). */
 export const CARD_TYPES = ['treasure', 'enemy', 'boss', 'behaviour', 'encounter', 'event'] as const;
@@ -22,6 +22,16 @@ export type CardSet = SetCode | 'shared';
 export function cardSets(card: { set: CardSet; sets?: readonly SetCode[] }): readonly SetCode[] {
   if (card.set !== 'shared') return [card.set];
   return card.sets === undefined ? [] : card.sets;
+}
+
+/** Cards per core set, of one type or of all; a shared card counts under every set it ships in. */
+export function setCounts(cards: readonly Card[], type?: CardType): Record<SetCode, number> {
+  const counts = Object.fromEntries(SET_CODES.map((set) => [set, 0])) as Record<SetCode, number>;
+  for (const card of cards) {
+    if (type !== undefined && card.type !== type) continue;
+    for (const set of cardSets(card)) counts[set] += 1;
+  }
+  return counts;
 }
 
 /** Attack/defence dice that appear on cards and in filters. */

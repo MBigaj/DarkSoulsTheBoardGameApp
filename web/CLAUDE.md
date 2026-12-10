@@ -35,19 +35,21 @@ Node 26 (`.nvmrc`). TypeScript is pinned to ~6.0 and ESLint to 9: typescript-esl
 
 ```
 src/app/          shell: router, Providers, AppShell (Navbar, Footer), RouteError, NotFound
-src/styles/       tokens.css (all design tokens), fonts, reset, base, motion (reduced motion)
+src/styles/       tokens.css (all design tokens; `[data-theme='abyss']` = Home's palette), fonts, reset, base, motion (reduced motion)
 src/shared/ui/    design-system components, one file + CSS Module each
 src/shared/lib/   pure logic (card-types.ts has SET_CODES and SET_NAMES): dice.ts, format.ts, url-state.ts, backs.ts, card-image.ts, card-types.ts, cx.ts
 src/shared/api/   api.ts (Api interface + mock/http switch), types.ts, queries.ts (hooks),
                   normalize/, mock/ (mockApi + per-type lazy sources), http/, generated/ (do not edit)
 src/features/     one folder per page: home, style (dev only), archive (filters/), characters, forge
-scripts/          gen-types, data-paths, Vite plugins (serve-images, preload-fonts)
+scripts/          gen-types, data-paths, Vite plugins (serve-images, preload-fonts); tests next to them (`*.test.ts`)
 test/fixtures/    committed test data, same layout as the store
 ```
 
 ## Conventions
 
 - Styling: CSS Modules + tokens from `tokens.css`. No inline colours or magic sizes when a token exists. Font sizes in rem.
+- Page themes: a route's `handle: { theme: 'abyss' }` (`RouteHandle` in `AppShell`) puts `data-theme` on the shell, so navbar, page and footer all switch palette on the first paint; other routes stay Crimson. Atmosphere tokens (`--spark`, `--panel-a` see-through panels, `--hero-glow-soft`, `--wash`, `--beam`) have Crimson defaults too.
+- Home (`features/home`, board HomeAbyssMotion): `DragonHero` = title and actions left, dragon right 66% with left/bottom masks (full width and dimmed at ≤760px). `<video autoplay muted loop playsinline preload="metadata">` of `home/dragon-loop.mp4` with the poster preloaded (`react-dom` `preload`, it's the LCP); it plays only while the hero is on screen and the tab is visible. Reduced motion or Save-Data: the poster image alone, no video element. Page-wide glow, a breathing beam and `Particles` (shared/ui, CSS only, 44 embers, `--spark`, not rendered under reduced motion) sit behind the sections. Set-card counts come from the full catalog (`setCountRows` over `setCounts` in `card-types.ts`); each count holds its place until then, a dash if the catalog fails.
 - Data: components use the hooks in `shared/api/queries.ts`, never `api` or `fetch` directly (ESLint blocks `fetch` outside `shared/api/http/`).
 - Cards: `useCatalog(type?)` paints from the first page of `type`, then loads every card in the background (`fetchCatalog`, keyed by `version`, `staleTime: Infinity`). `cards` is the first page until `complete`, then the whole catalog: always filter by type (`filterCards`). `listCards` only pages in `_id` order; no server-side filters, sort or counts. `useCard(id)` serves `?card=` deep links before the catalog is cached.
 - State: anything shareable (filters, tab, `?card=`) lives in the URL; `useReducer` per feature otherwise. No global store.
@@ -83,5 +85,5 @@ test/fixtures/    committed test data, same layout as the store
 - The Cormorant subset has no small caps: use uppercase at a smaller size instead of `font-variant: small-caps`.
 - Fonts use `font-display: block`: text stays invisible (layout and images show) until its face loads, so the fallback serif never flashes. Every face visible on first paint must be in `preloadFonts` (vite.config.ts), or it pops in later than the rest.
 - Measure layout shift with `vite preview`, built with `DATA_DIR` at the store (a build bakes in whichever data it finds; without the store it's the fixtures). The dev server doesn't preload fonts, so its first paint isn't representative.
-- Images are the store's PNGs, served at `/images` (`VITE_IMAGE_BASE_URL`) by a Vite plugin in dev/preview and by nginx in `web-prod`, which mounts the store at `/data`. A dev setup: no WebP or srcset until the CDN task.
+- Images are the store's files (card PNGs, page art WebP, the Home MP4), served at `/images` (`VITE_IMAGE_BASE_URL`) by a Vite plugin in dev/preview and by nginx in `web-prod`, which mounts the store at `/data`. Both send `video/mp4` and answer `Range` with 206 (browsers need it to stream video; Safari won't play without). A dev setup: no srcset until the CDN task.
 - The device shell can't reach npm; install and run checks in a workspace with network, then copy files over.
