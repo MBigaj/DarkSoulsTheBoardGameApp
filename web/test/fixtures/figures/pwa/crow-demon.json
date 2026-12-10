@@ -1,0 +1,8 @@
+{
+  "slug": "crow-demon",
+  "name": "Crow Demon",
+  "kind": "enemy",
+  "set": "pwa",
+  "cardId": "pwa-enemy-crow-demon",
+  "model": null
+}

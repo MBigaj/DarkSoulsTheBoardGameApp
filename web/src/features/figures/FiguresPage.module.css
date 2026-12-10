@@ -1,0 +1,177 @@
+/* Figures index (board FiguresAbyss). Atmosphere behind, content above it. */
+.page {
+  position: relative;
+  overflow: hidden;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Rail and results side by side; flex decides where the row wraps (no breakpoint). */
+.layout {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 32px var(--gutter) 96px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.rail {
+  /* Beside the results it stays near 260px (they take the free space); wrapped, it fills the row. */
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* See-through panels: the glow and embers show behind them. */
+.panel {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-color: var(--line);
+  background: var(--panel-a);
+}
+
+.panelTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-heading);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.searchField {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search {
+  min-height: var(--tap-min);
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.0625rem;
+}
+
+.search::placeholder {
+  color: var(--muted);
+}
+
+.results {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition:
+    color var(--dur-hover) var(--ease-std),
+    border-color var(--dur-hover) var(--ease-std);
+}
+
+a.tab:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.tabCount {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  color: var(--accent-text);
+}
+
+.note {
+  padding: 48px 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  /* Clears the top of the window when a section tab jumps here. */
+  scroll-margin-top: 24px;
+}
+
+.sectionHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--fs-heading);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.painted {
+  flex: none;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+  gap: 24px 20px;
+}
+
+/* Holds a tile's place while the figures load. */
+.skeleton {
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--line);
+  background: var(--panel2);
+}
+
+/* Two tiles a row on phones. */
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+}

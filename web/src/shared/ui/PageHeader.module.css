@@ -34,3 +34,67 @@
   font-style: italic;
   color: var(--muted);
 }
+
+/* ── Glowing band (Abyss boards) ─────────────────────────────────── */
+/* No overflow clipping: the rule below sits on the band's bottom border, outside its box. */
+.glow {
+  position: relative;
+}
+
+/* Gold → accent → gold hairline along the bottom edge. */
+.glow::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--ornament) 20%,
+    var(--accent-text) 50%,
+    var(--ornament) 80%,
+    transparent
+  );
+  opacity: 0.55;
+}
+
+.aura {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 55% 90% at 22% 110%, var(--hero-glow), transparent 70%),
+    radial-gradient(ellipse 40% 70% at 85% 0%, var(--hero-glow-soft), transparent 70%);
+  /* Resting level inside the breathing range: what reduced motion shows. */
+  opacity: 0.7;
+  animation: breathe 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.glow .inner {
+  position: relative;
+  padding-top: 72px;
+  padding-bottom: 64px;
+}
+
+.divider {
+  width: 140px;
+  margin-top: 6px;
+}
+
+.glow .title {
+  font-size: var(--fs-band-title);
+  text-shadow: 0 4px 30px rgb(0 0 0 / 0.6);
+}

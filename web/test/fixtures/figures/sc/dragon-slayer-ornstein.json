@@ -1,0 +1,10 @@
+{
+  "slug": "dragon-slayer-ornstein",
+  "name": "Dragon Slayer Ornstein",
+  "kind": "boss",
+  "set": "sc",
+  "tier": "main",
+  "cardId": "sc-boss-dragon-slayer-ornstein",
+  "boss": "ornstein-and-smough",
+  "model": null
+}

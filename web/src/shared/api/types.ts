@@ -226,3 +226,35 @@ export type ForgedEncounter = {
 
 /** A deck's card back (`backs/{set}/*.json`); `backFor` in lib/backs.ts picks a card's. */
 export type CardBack = RawBack;
+
+// ── Figures (PROVISIONAL) ────────────────────────────────────────────────────────────────────
+// Plan M8 (22 Nov), agreed with the owner in the FE-28 PR. Mock-only until DATA-03 puts
+// `figures/{set}/{slug}.json` in the store and the API serves them.
+
+/** The 3D model behind a figure; `null` until the owner settles models (FigureStage shows a template). */
+export type FigureModel = { src: string };
+
+/** One painted miniature: every class, enemy and boss has one. */
+export type FigureDef = {
+  /** Unique across sets; the figure page is `/figures/:slug`. */
+  slug: string;
+  name: string;
+  /** Every core set the figure ships in (shared figures list several), in SET_CODES order. */
+  sets: SetCode[];
+  model: FigureModel | null;
+} & (
+  | { kind: 'class'; /** `_id` of the class dashboard (`classes/*.json`). */ classId: string }
+  | { kind: 'enemy'; /** `_id` of the enemy data card. */ cardId: string }
+  | {
+      kind: 'boss';
+      tier: BossTier;
+      /** `_id` of the boss data card. */
+      cardId: string;
+      /** Boss page slug: the figure lives on `/bosses/:boss#figure`. */
+      boss: string;
+    }
+);
+
+export type FigureKind = FigureDef['kind'];
+/** From the boss card's `tier`. */
+export type BossTier = RawBoss['tier'];

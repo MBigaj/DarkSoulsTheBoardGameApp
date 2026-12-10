@@ -76,27 +76,6 @@
   gap: 28px;
 }
 
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 160px;
-}
-
-.divider > span:not(.diamond) {
-  flex: 1;
-  height: 1px;
-  background: var(--ornament);
-  opacity: 0.6;
-}
-
-.diamond {
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--ornament);
-  transform: rotate(45deg);
-}
-
 .title {
   font-size: var(--fs-hero);
   line-height: 1.02;

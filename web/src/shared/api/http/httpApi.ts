@@ -32,6 +32,7 @@ export const httpApi: Api = {
   listBacks: () => Promise.reject(notImplemented('listBacks')),
   getDice: () => Promise.reject(notImplemented('getDice')),
   listClasses: () => Promise.reject(notImplemented('listClasses')),
+  listFigures: () => Promise.reject(notImplemented('listFigures')),
   generateEncounter: () => Promise.reject(notImplemented('generateEncounter')),
   getEncounter: () => Promise.reject(notImplemented('getEncounter')),
 };

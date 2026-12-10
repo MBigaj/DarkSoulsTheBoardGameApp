@@ -1,0 +1,152 @@
+/* Figure tile (board FiguresAbyss). The name link's ::after covers the whole tile. */
+.tile {
+  --tone: var(--muted);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tile[data-section='enemies'] {
+  --tone: var(--badge-enemy);
+}
+
+.tile[data-section='mini-bosses'] {
+  --tone: var(--ornament);
+}
+
+.tile[data-section='main-bosses'] {
+  --tone: var(--badge-boss);
+}
+
+/* The 4:5 stage: a dim spotlight on the plinth. */
+.stage {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  border-color: var(--line);
+  background: radial-gradient(ellipse 70% 55% at 50% 68%, var(--panel2), var(--bg) 72%);
+  transition:
+    transform var(--dur-card-hover) var(--ease-lift),
+    box-shadow var(--dur-card-hover) var(--ease-lift),
+    border-color var(--dur-card-hover) var(--ease-std);
+}
+
+/* Brackets above the art. */
+.stage::before,
+.stage::after {
+  z-index: 2;
+}
+
+.tile:hover .stage {
+  transform: translateY(-6px) rotate(-0.5deg);
+  border-color: var(--ornament);
+  box-shadow: 0 18px 26px -10px color-mix(in srgb, var(--tone) 60%, transparent);
+}
+
+.silhouette {
+  width: 70%;
+  height: auto;
+  margin-bottom: 14%;
+}
+
+.plinth {
+  fill: none;
+  stroke: var(--ornament);
+  stroke-opacity: 0.45;
+}
+
+.body {
+  fill: var(--tint);
+  stroke: var(--border);
+}
+
+.weapon {
+  stroke: var(--border);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.stageLabel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+/* The Cormorant subset has no small caps: uppercase at a smaller size instead. */
+.name {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--fs-small);
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+/* The ring goes round the whole tile, as on Archive tiles. */
+.tile:has(.link:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.bossTag {
+  margin-top: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--accent-text);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kind {
+  color: var(--tone);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover .stage {
+    transform: none;
+  }
+}

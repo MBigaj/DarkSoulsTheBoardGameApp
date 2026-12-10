@@ -3,6 +3,7 @@ import { preload } from 'react-dom';
 import { imageUrl } from '@/shared/lib/card-image';
 import { useMediaQuery } from '@/shared/lib/use-media-query';
 import { ButtonLink } from '@/shared/ui/Button';
+import { OrnamentDivider } from '@/shared/ui/OrnamentDivider';
 import { StoreImage } from '@/shared/ui/StoreImage';
 import { DRAGON } from './content';
 import styles from './DragonHero.module.css';
@@ -47,11 +48,7 @@ export function DragonHero() {
 
       <div className={styles.inner}>
         <div className={styles.text}>
-          <span className={styles.divider} aria-hidden="true">
-            <span />
-            <span className={styles.diamond} />
-            <span />
-          </span>
+          <OrnamentDivider />
           <h1 id="home-title" className={styles.title}>
             Rest at the bonfire.
             <br />

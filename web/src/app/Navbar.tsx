@@ -6,6 +6,7 @@ const LINKS = [
   { to: '/cards', label: 'Archive' },
   { to: '/characters', label: 'Characters' },
   { to: '/forge', label: 'Forge' },
+  { to: '/figures', label: 'Figures' },
 ] as const;
 
 /** Site header: diamond logo, wordmark, tagline and the main links. */

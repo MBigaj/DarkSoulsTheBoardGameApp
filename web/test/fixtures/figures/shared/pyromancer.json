@@ -1,0 +1,12 @@
+{
+  "slug": "pyromancer",
+  "name": "Pyromancer",
+  "kind": "class",
+  "set": "shared",
+  "sets": [
+    "sc",
+    "tog"
+  ],
+  "classId": "pyromancer",
+  "model": null
+}

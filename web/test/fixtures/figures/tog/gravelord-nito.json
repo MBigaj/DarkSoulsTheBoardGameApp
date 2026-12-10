@@ -1,0 +1,10 @@
+{
+  "slug": "gravelord-nito",
+  "name": "Gravelord Nito",
+  "kind": "boss",
+  "set": "tog",
+  "tier": "main",
+  "cardId": "tog-boss-gravelord-nito",
+  "boss": "gravelord-nito",
+  "model": null
+}

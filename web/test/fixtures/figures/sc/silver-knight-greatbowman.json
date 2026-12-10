@@ -1,0 +1,8 @@
+{
+  "slug": "silver-knight-greatbowman",
+  "name": "Silver Knight Greatbowman",
+  "kind": "enemy",
+  "set": "sc",
+  "cardId": "sc-enemy-silver-knight-greatbowman",
+  "model": null
+}

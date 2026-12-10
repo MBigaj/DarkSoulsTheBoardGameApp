@@ -1,0 +1,8 @@
+{
+  "slug": "giant-skeleton-soldier",
+  "name": "Giant Skeleton Soldier",
+  "kind": "enemy",
+  "set": "tog",
+  "cardId": "tog-enemy-giant-skeleton-soldier",
+  "model": null
+}

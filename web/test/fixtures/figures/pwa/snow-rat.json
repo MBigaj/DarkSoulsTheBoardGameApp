@@ -1,0 +1,8 @@
+{
+  "slug": "snow-rat",
+  "name": "Snow Rat",
+  "kind": "enemy",
+  "set": "pwa",
+  "cardId": "pwa-enemy-snow-rat",
+  "model": null
+}

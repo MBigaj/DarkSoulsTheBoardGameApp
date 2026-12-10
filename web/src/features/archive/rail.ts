@@ -5,8 +5,9 @@
 import {
   DICE,
   KEYWORD_NAMES,
-  SET_CODES,
   SET_NAMES,
+  shownSets,
+  toggleSet,
   type CardType,
   type SetCode,
 } from '@/shared/lib/card-types';
@@ -326,18 +327,6 @@ export function railFacets(type: CardType, data: DataOptions): Facet[] {
 
 /** Rail order (canvas): ToG, SC, PWA. */
 export const RAIL_SETS: readonly SetCode[] = ['tog', 'sc', 'pwa'];
-
-/** Sets shown: `sets` empty in the URL means every set. */
-export function shownSets(sets: readonly SetCode[]): readonly SetCode[] {
-  return sets.length === 0 ? SET_CODES : sets;
-}
-
-/** Ticking or unticking one set; all three ticked is written as "no set filter". */
-export function toggleSet(sets: readonly SetCode[], set: SetCode): SetCode[] {
-  const shown = shownSets(sets);
-  const next = shown.includes(set) ? shown.filter((s) => s !== set) : [...shown, set];
-  return next.length === SET_CODES.length ? [] : SET_CODES.filter((s) => next.includes(s));
-}
 
 type Values = Record<string, unknown>;
 

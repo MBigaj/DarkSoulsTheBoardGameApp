@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router';
+import type { KeepFocusState } from '@/shared/lib/keep-focus';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 import styles from './AppShell.module.css';
 
-/** Navigation that should keep focus where it is (e.g. archive tabs) passes this in `state`. */
-export type KeepFocusState = { keepFocus?: boolean };
+/** Defined in shared/lib so shared hooks can use it; re-exported for the pages. */
+export type { KeepFocusState };
 
 /** A route's `handle`. `theme` swaps the palette for the whole shell (tokens.css, `[data-theme]`). */
 export type RouteHandle = { theme?: 'abyss' };

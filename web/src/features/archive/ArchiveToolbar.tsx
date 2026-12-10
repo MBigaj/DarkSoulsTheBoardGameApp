@@ -1,4 +1,5 @@
-import { useEffect, useId, useState } from 'react';
+import { useCallback, useId } from 'react';
+import { useDraftText } from '@/shared/lib/use-draft-text';
 import type { CommonFilters } from './filters';
 import styles from './ArchiveToolbar.module.css';
 
@@ -14,24 +15,13 @@ type ArchiveToolbarProps = {
 /** Search (debounced into the URL) and sort. */
 export function ArchiveToolbar({ q, sort, placeholder, onChange }: ArchiveToolbarProps) {
   const sortId = useId();
-  const [draft, setDraft] = useState(q);
-  const [urlQ, setUrlQ] = useState(q);
-  // The URL changed from outside (Back, a tab switch): show its search instead of the draft.
-  // The URL holds the trimmed draft, so our own write ("black ") must not replace what's typed.
-  if (q !== urlQ) {
-    setUrlQ(q);
-    if (q !== draft.trim()) setDraft(q);
-  }
-
-  useEffect(() => {
-    if (draft.trim() === q) return;
-    const timer = setTimeout(() => {
-      onChange({ q: draft });
-    }, DEBOUNCE_MS);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [draft, q, onChange]);
+  const commitSearch = useCallback(
+    (text: string) => {
+      onChange({ q: text });
+    },
+    [onChange],
+  );
+  const [draft, setDraft] = useDraftText(q, commitSearch, DEBOUNCE_MS);
 
   return (
     <div className={styles.toolbar}>

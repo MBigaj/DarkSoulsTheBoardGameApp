@@ -1,0 +1,40 @@
+.glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 14% at 72% 8%, var(--hero-glow), transparent 75%),
+    radial-gradient(ellipse 45% 12% at 80% 30%, var(--hero-glow-soft), transparent 75%),
+    radial-gradient(ellipse 60% 14% at 25% 58%, var(--hero-glow-soft), transparent 75%),
+    radial-gradient(ellipse 70% 16% at 60% 92%, var(--hero-glow-soft), transparent 75%),
+    linear-gradient(170deg, transparent 25%, var(--wash) 60%, transparent 100%);
+}
+
+.beam {
+  position: absolute;
+  top: 0;
+  right: -6%;
+  width: 60%;
+  height: 1200px;
+  pointer-events: none;
+  background: linear-gradient(200deg, var(--beam) 0%, transparent 60%);
+  filter: blur(40px);
+  /* Resting level inside the breathing range: what reduced motion shows. */
+  opacity: 0.7;
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.particles {
+  z-index: 1;
+}

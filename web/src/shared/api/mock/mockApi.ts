@@ -7,6 +7,7 @@ import { CARD_TYPES, type CardType } from '@/shared/lib/card-types';
 import type { Api } from '../api';
 import { notFound } from '../errors';
 import { normalizeCard, type RawCard } from '../normalize/cards';
+import { normalizeFigure } from '../normalize/figures';
 import type { Card, CardOf, ForgedEncounter } from '../types';
 import { matchFixture } from './forge';
 import { catalogVersion, clampLimit, paginate, sortById } from './query';
@@ -91,6 +92,11 @@ export const mockApi: Api = {
   async listClasses() {
     await latency();
     return (await import('./sources/classes')).default;
+  },
+
+  async listFigures() {
+    await latency();
+    return (await import('./sources/figures')).default.map(normalizeFigure);
   },
 
   // Mock mode returns the closest fixture (`matchFixture`) unchanged, so /forge/:id reloads it by

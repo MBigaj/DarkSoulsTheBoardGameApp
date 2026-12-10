@@ -8,11 +8,11 @@ import { FilterField, FilterGroup } from '@/shared/ui/FilterGroup';
 import { MinMaxSlider } from '@/shared/ui/MinMaxSlider';
 import { Pill } from '@/shared/ui/Pill';
 import { RangeSlider } from '@/shared/ui/RangeSlider';
+import { shownSets } from '@/shared/lib/card-types';
 import {
   RAIL_SETS,
   railFor,
   selectedCount,
-  shownSets,
   type DataOptions,
   type RailFilter,
   type RailGroup,

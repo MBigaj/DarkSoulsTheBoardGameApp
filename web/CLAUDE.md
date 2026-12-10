@@ -27,8 +27,8 @@ Node 26 (`.nvmrc`). TypeScript is pinned to ~6.0 and ESLint to 9: typescript-esl
 
 ## Data
 
-- Mock mode (default) reads the card store: `DATA_DIR`, else `../../DSTBG_DATA` beside the repo, else `test/fixtures`. Classes come from the store's `classes/*.json`. Fixtures (sample encounters): `FIXTURES_DIR`, else `../data/fixtures`. See `scripts/data-paths.ts`.
-- Tests always use `test/fixtures`: byte-for-byte store copies (19 cards, all six types, shared cards, a boss encounter, the combined O&S card, null damage type; the backs those cards use; the 3 Forge encounters and the 9 tile sides they use). Refresh them from the store after a schema change. `src/test/fixture-cards.ts` loads them normalized. CI never needs the store.
+- Mock mode (default) reads the card store: `DATA_DIR`, else `../../DSTBG_DATA` beside the repo, else `test/fixtures`. Classes come from the store's `classes/*.json`. Fixtures (sample encounters): `FIXTURES_DIR`, else `../data/fixtures`. Figures (PROVISIONAL `FigureDef`): the store's `figures/{set}/*.json` once DATA-03 adds them, until then `test/fixtures/figures` (one per class, enemy and boss; `shared/` for Pyromancer). See `scripts/data-paths.ts`.
+- Tests always use `test/fixtures`: byte-for-byte store copies (19 cards, all six types, shared cards, a boss encounter, the combined O&S card, null damage type; the backs those cards use; the 3 Forge encounters and the 9 tile sides they use; the 33 figures, written from the store's classes and cards until DATA-03). Refresh them from the store after a schema change. `src/test/fixture-cards.ts` loads them normalized. CI never needs the store.
 - `VITE_API_MODE=mock|http`; `VITE_API_HTTP=cards,dice` sends single groups over HTTP. `httpApi` (`shared/api/http/`) is the backend owner's.
 
 ## Folder map
@@ -37,10 +37,11 @@ Node 26 (`.nvmrc`). TypeScript is pinned to ~6.0 and ESLint to 9: typescript-esl
 src/app/          shell: router, Providers, AppShell (Navbar, Footer), RouteError, NotFound
 src/styles/       tokens.css (all design tokens; `[data-theme='abyss']` = Home's palette), fonts, reset, base, motion (reduced motion)
 src/shared/ui/    design-system components, one file + CSS Module each
-src/shared/lib/   pure logic (card-types.ts has SET_CODES and SET_NAMES): dice.ts, format.ts, url-state.ts, backs.ts, card-image.ts, card-types.ts, cx.ts
+src/shared/lib/   pure logic (card-types.ts has SET_CODES and SET_NAMES): dice.ts, format.ts, url-state.ts, backs.ts, card-image.ts, card-types.ts, cx.ts;
+                  hooks: use-url-fields.ts (URL writes), use-draft-text.ts (debounced search), use-media-query.ts
 src/shared/api/   api.ts (Api interface + mock/http switch), types.ts, queries.ts (hooks),
                   normalize/, mock/ (mockApi + per-type lazy sources), http/, generated/ (do not edit)
-src/features/     one folder per page: home, style (dev only), archive (filters/), characters, forge
+src/features/     one folder per page: home, style (dev only), archive (filters/), characters, forge, figures
 scripts/          gen-types, data-paths, Vite plugins (serve-images, preload-fonts); tests next to them (`*.test.ts`)
 test/fixtures/    committed test data, same layout as the store
 ```
@@ -50,6 +51,7 @@ test/fixtures/    committed test data, same layout as the store
 - Styling: CSS Modules + tokens from `tokens.css`. No inline colours or magic sizes when a token exists. Font sizes in rem.
 - Page themes: a route's `handle: { theme: 'abyss' }` (`RouteHandle` in `AppShell`) puts `data-theme` on the shell, so navbar, page and footer all switch palette on the first paint; other routes stay Crimson. Atmosphere tokens (`--spark`, `--panel-a` see-through panels, `--hero-glow-soft`, `--wash`, `--beam`) have Crimson defaults too.
 - Home (`features/home`, board HomeAbyssMotion): `DragonHero` = title and actions left, dragon right 66% with left/bottom masks (full width and dimmed at ≤760px). `<video autoplay muted loop playsinline preload="metadata">` of `home/dragon-loop.mp4` with the poster preloaded (`react-dom` `preload`, it's the LCP); it plays only while the hero is on screen and the tab is visible. Reduced motion or Save-Data: the poster image alone, no video element. Page-wide glow, a breathing beam and `Particles` (shared/ui, CSS only, 44 embers, `--spark`, not rendered under reduced motion) sit behind the sections. Set-card counts come from the full catalog (`setCountRows` over `setCounts` in `card-types.ts`); each count holds its place until then, a dash if the catalog fails.
+- Figures (`features/figures`, board FiguresAbyss; Crimson): `/figures` = glowing `PageHeader` (`glow`), `Atmosphere` (shared glow, beam, 30 embers; `embers={false}` while loading, since embers sit at a share of the page height and would count as layout shift), a rail (core-set `CheckRow`s with per-set counts, search) and four sections by kind (classes, enemies, mini bosses, main bosses; tabs are in-page anchors with counts). Filters live in the URL (`figureFields`: `set`, `q`; empty `set` = all three, the last ticked set can't be unticked, as in the Archive); all logic is pure in `figures.ts`. Tiles: stretched-link name; boss tiles carry "Boss page →" and link to `/bosses/:boss#figure` (`figureHref` in `links.ts`), others to `/figures/:slug`. The stage is a silhouette placeholder until FigureStage (FE-29). `OrnamentDivider` (shared/ui) is the gold rule above Home and band titles.
 - Data: components use the hooks in `shared/api/queries.ts`, never `api` or `fetch` directly (ESLint blocks `fetch` outside `shared/api/http/`).
 - Cards: `useCatalog(type?)` paints from the first page of `type`, then loads every card in the background (`fetchCatalog`, keyed by `version`, `staleTime: Infinity`). `cards` is the first page until `complete`, then the whole catalog: always filter by type (`filterCards`). `listCards` only pages in `_id` order; no server-side filters, sort or counts. `useCard(id)` serves `?card=` deep links before the catalog is cached.
 - State: anything shareable (filters, tab, `?card=`) lives in the URL; `useReducer` per feature otherwise. No global store.
@@ -80,8 +82,8 @@ test/fixtures/    committed test data, same layout as the store
 - Navigation moves focus to `<main>`. To keep focus where it is (e.g. archive tabs), navigate with `state: { keepFocus: true }` (`KeepFocusState` in `AppShell`).
 - `<ScrollRestoration />` handles scroll: hash targets, top on a new page, restore on Back. Give anchor targets a `scroll-margin-top`.
 - `Dialog` closes on Escape, a backdrop click that _starts_ on the backdrop, and any native close; the parent owns `open`. It gives focus back to whatever had it before opening, also when it unmounts (Back). Clicks between its children land on the dialog, so they count as backdrop clicks (the close-up's content is `display: contents`). jsdom has no `showModal`: `test/setup.ts` stubs it.
-- URL writes go through `useCommonFilters().write`, which builds on the previous write and takes a function of the latest values for toggles. Writing from render-time values loses updates when two writes land before a re-render (quick clicks, "Clear all").
-- `text` URL fields are stored trimmed. A debounced input that syncs from the URL must not reset its draft when the URL value is just its own trimmed write (`ArchiveToolbar`), or typed spaces vanish.
+- URL writes go through `useUrlFields().write` (`shared/lib/use-url-fields.ts`), which builds on the previous write and takes a function of the latest values for toggles. Writing from render-time values loses updates when two writes land before a re-render (quick clicks, "Clear all"). One writer per page: `useUrlValues(fields)` for a page with one group of fields; a page writing several groups shares one `useUrlFields` and makes typed setters with `useFieldsSetter` (two writers each keep their own "latest" and drop each other's writes).
+- `text` URL fields are stored trimmed. A debounced input that syncs from the URL must not reset its draft when the URL value is just its own trimmed write, or typed spaces vanish: use `useDraftText` (Archive and Figures search).
 - The Cormorant subset has no small caps: use uppercase at a smaller size instead of `font-variant: small-caps`.
 - Fonts use `font-display: block`: text stays invisible (layout and images show) until its face loads, so the fallback serif never flashes. Every face visible on first paint must be in `preloadFonts` (vite.config.ts), or it pops in later than the rest.
 - Measure layout shift with `vite preview`, built with `DATA_DIR` at the store (a build bakes in whichever data it finds; without the store it's the fixtures). The dev server doesn't preload fonts, so its first paint isn't representative.

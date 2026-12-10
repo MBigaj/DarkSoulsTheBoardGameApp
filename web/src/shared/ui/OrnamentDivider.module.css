@@ -1,0 +1,20 @@
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 160px;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: var(--ornament);
+  opacity: 0.6;
+}
+
+.diamond {
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ornament);
+  transform: rotate(45deg);
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "hollow-soldier",
+  "name": "Hollow Soldier",
+  "kind": "enemy",
+  "set": "sc",
+  "cardId": "sc-enemy-hollow-soldier",
+  "model": null
+}
